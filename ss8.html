@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let names = ["iPhone 15", "Samsung S23", "Nokia 1280", "Macbook Pro", "Chuột Logitech"];
+        let prices = [1200, 900, 50, 2500, 80];
+        let stocks = [10, 5, 0, 3, 15];
+
+        let loop = true;
+
+        while (loop) {
+            let menu = `QUẢN LÝ KHO HÀNG
+                    1. Lọc sản phẩm cao cấp (>500)
+                    2. Kiểm định trạng thái dữ liệu
+                    3. Phân tích giá trị vốn hóa 
+                    4. Triển khai chiến dịch chiết khấu 
+                    5. Truy vấn sản phẩm theo từ khóa
+                    6. Báo cáo tình trạng tồn kho
+                    7. Thoát chương trình
+                    Chọn chức năng (1-7):`;
+
+            let choice = +prompt(menu);
+
+            switch (choice) {
+                case 1:
+                    let highEndProducts = names.filter((_, index) => prices[index] > 500);
+                    alert("Sản phẩm cao cấp (>500): " + (highEndProducts.join(", ") || "Không có"));
+                    break;
+
+                case 2:
+                    // Chức năng 2: some & every
+                    let hasOutOfStock = stocks.some(stock => stock === 0);
+                    let allAboveMinPrice = prices.every(price => price > 100);
+
+                    alert(`- Có sản phẩm hết hàng không ${hasOutOfStock ? "Có" : "Không"}
+                           - Toàn bộ giá sàn trên 100 ${allAboveMinPrice ? "Đúng" : "Sai"}`);
+                    break;
+
+                case 3:
+                    
+                    let totalValue = prices.reduce((acc, currPrice, index) => {
+                        return acc + (currPrice * stocks[index]);
+                    }, 0);
+                    alert(`Tổng giá trị kho hàng: $${totalValue}`);
+                    break;
+
+                case 4:
+                    prices = prices.map(price => price * 0.9);
+                    alert("Đã chiết khấu 10%");
+                    break;
+
+                case 6:
+                    let keyword = prompt("Nhập từ khóa tìm kiếm:").toLowerCase();
+                    let searchResults = names
+                        .map((name, index) => ({ name, price: prices[index], stock: stocks[index] }))
+                        .filter(item => item.name.toLowerCase().includes(keyword));
+
+                    let resultMsg = searchResults.length > 0
+                        ? searchResults.map(item => `${item.name} - $${item.price.toFixed(2)} - SL: ${item.stock}`).join("\n")
+                        : "Không tìm thấy sản phẩm nào.";
+                    alert("Kết quả tìm kiếm:\n" + resultMsg);
+                    break;
+
+                case 6:
+                    let inventoryReport = names.map((name, index) => {
+                        let status = stocks[index] > 0 ? "Còn hàng" : "Hết hàng";
+                        return `${name}: ${status}`;
+                    });
+                    alert("Báo cáo tồn kho:\n" + inventoryReport.join("\n"));
+                    break;
+
+                case 7:
+                    loop = false;
+                    break;
+
+                default:
+                    alert("Lựa chọn không hợp lệ");
+                    break;
+            }
+        }
+    </script>
+</body>
+
+</html>
